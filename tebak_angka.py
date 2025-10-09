@@ -6,9 +6,10 @@ import random
 class TebakAngkaGame:
     def __init__(self, root):
         self.root = root
+        
         self.root.title("Tebak Angka by Bastian")
-        self.root.geometry("450x400")
-        self.root.configure(bg="#f0f0f0")
+        self.root.geometry("650x500")
+        self.root.configure(bg="#898181")
         self.root.resizable(False, False)
         
         self.setup_ui()
@@ -17,25 +18,47 @@ class TebakAngkaGame:
     def setup_ui(self):
         title_label = tk.Label(
             self.root,
-            text="Tebak Angka dari 1 sampai 1000",
+            text="Game Tebak Angka dari 1 sampai 1000",
             font=("Arial", 16, "bold"),
-            bg="#f0f0f0",
-            fg="#2c3e50",
+            bg="#898181",
+            fg="#ffffff",
             pady=20
         )
         title_label.pack()
 
+        description_label = tk.Label(
+            self.root,
+            text="- Tujuanmu adalah menebak angka rahasia dengan percobaan sedikit mungkin!",
+            font=("Arial", 10),
+            bg="#898181",
+            fg="#ffffff",
+            pady=5,
+            wraplength=400
+        )
+
+        description_label2 = tk.Label(
+            self.root,
+            text="- Tiap tebakanmu akan memberikan petunjuk apakah angka rahasia lebih besar atau lebih kecil.",
+            font=("Arial", 10),
+            bg="#898181",
+            fg="#ffffff",
+            pady=5,
+            wraplength=400
+        )
         self.range_label = tk.Label(
             self.root,
             text="Masukkan angka antara 1 dan 1000:",
             font=("Arial", 12),
-            bg="#f0f0f0",
-            fg="#34495e",
+            bg="#898181",
+            fg="#ffffff",
             pady=10
         )
+
+        description_label.pack()
+        description_label2.pack()
         self.range_label.pack()
 
-        input_frame = tk.Frame(self.root, bg="#f0f0f0")
+        input_frame = tk.Frame(self.root, bg="#898181")
         input_frame.pack(pady=10)
 
         self.input_entry = tk.Entry(
@@ -52,9 +75,9 @@ class TebakAngkaGame:
         self.result_label = tk.Label(
             self.root,
             text="",
-            font=("Arial", 12, "bold"),
-            bg="#f0f0f0",
-            fg="#e74c3c",
+            font=("Arial", 14, "bold"),
+            bg="#898181",
+            fg="#dfa86a",
             pady=15,
             wraplength=400
         )
@@ -64,13 +87,13 @@ class TebakAngkaGame:
             self.root,
             text="Percobaan: 0",
             font=("Arial", 11),
-            bg="#f0f0f0",
-            fg="#7f8c8d",
+            bg="#898181",
+            fg="#ffffff",
             pady=5
         )
         self.attempts_label.pack()
 
-        button_frame = tk.Frame(self.root, bg="#f0f0f0")
+        button_frame = tk.Frame(self.root, bg="#898181")
         button_frame.pack(pady=15)
 
         self.guess_button = tk.Button(
@@ -145,7 +168,7 @@ class TebakAngkaGame:
         if guess == self.secret_number:
             self.result_label.config(
                 text=f"Selamat! Angka yang benar adalah {self.secret_number}.",
-                fg="#27ae60"
+                fg="#28fd81"
             )
             messagebox.showinfo(
                 "Kamu Menang!",
@@ -155,13 +178,13 @@ class TebakAngkaGame:
         elif guess < self.secret_number:
             self.result_label.config(
                 text="Coba angka yang lebih besar.",
-                fg="#e74c3c"
+                fg="#fa0c0c"
             )
             self.min_range = guess + 1
         else:
             self.result_label.config(
                 text="Coba angka yang lebih kecil.",
-                fg="#e74c3c"
+                fg="#fa0c0c"
             )
             self.max_range = guess - 1
 
